@@ -100,8 +100,8 @@
       ctx.beginPath();ctx.arc(s.x*w,s.y*h,s.r,0,TAU);ctx.fill();
     }
     for(let k=0;k<2;k++){
-      ctx.save();ctx.translate(k?w*.96:w*.04,k?h*.27:h*.70);
-      ctx.rotate(-.65+k*.2);
+      ctx.save();ctx.translate(k?w*.96:w*.04,h*.70);
+      ctx.rotate(-.65);
       const planets=k?pandora:solar;
       const starColor=k?'#e6caa0':'#f1d596';
       const halo=ctx.createRadialGradient(0,0,5,0,0,40);
@@ -109,7 +109,7 @@
       halo.addColorStop(1,'rgba(230,202,160,0)');
       ctx.fillStyle=halo;ctx.beginPath();ctx.arc(0,0,40,0,TAU);ctx.fill();
       ctx.shadowColor=starColor;ctx.shadowBlur=13;
-      body(0,0,k?10:12,starColor);ctx.shadowBlur=0;
+      body(0,0,12,starColor);ctx.shadowBlur=0;
       for(let i=0;i<planets.length;i++){
         const r=(36+i*27)*orbitScale;
         ctx.strokeStyle='rgba(137,163,151,0.24)';ctx.lineWidth=.65;
@@ -118,7 +118,7 @@
         const x=Math.cos(a)*r,y=Math.sin(a)*r*.62;
         body(x,y,planets[i][2]*(mobile?.7:1),planets[i][1],k?i===3:i===5);
         if(!mobile){
-          ctx.save();ctx.translate(x,y);ctx.rotate(.65-k*.2);
+          ctx.save();ctx.translate(x,y);ctx.rotate(.65);
           ctx.font='8px monospace';ctx.fillStyle='#82918B';
           ctx.fillText(planets[i][0],planets[i][2]+5,-5);ctx.restore();
         }
@@ -134,13 +134,14 @@
     const nav=document.querySelector('nav');
     const top=Math.max(20,(nav?nav.getBoundingClientRect().bottom:0)+18);
     ctx.fillText('SOL / SOLAR SYSTEM',10,top);
-    ctx.fillText('PANDORA / FICTIONAL SYSTEM',Math.max(0,w-170),top);
+    const rightColumn=Math.min(w-180,w-Math.max(0,(w-1060)/2)+14);
+    ctx.fillText('PANDORA / FICTIONAL SYSTEM',rightColumn,top);
     ctx.fillText('SIGNAL: NOMINAL',10,h-18);
     ctx.fillText('SCAN '+String(Math.floor(t*40)%10000).padStart(4,'0'),10,top+18);
     // Slow, stepped telemetry keeps the terminal readable between updates.
     if(!mobile && w>1250){
       const tick=Math.floor(t/.6), phase=tick*.12;
-      const right=w-210;
+      const right=rightColumn;
       ctx.font='10px monospace';
       const readout=(x,y,lines)=>lines.forEach((line,i)=>ctx.fillText(line,x,y+i*17));
       readout(14,top+62,[
@@ -151,7 +152,7 @@
         'VECTOR '+(224.16+Math.sin(phase*.7)*.12).toFixed(3),
         'SCAN '+String(tick).padStart(5,'0')+' / ACTIVE'
       ]);
-      readout(right,Math.min(h-190,Math.max(top+62,h*.72)),[
+      readout(right,top+62,[
         'ALPHA CENTAURI / PND-001',
         'DESTINATION: PANDORA',
         'SIGNAL: NOMINAL',
