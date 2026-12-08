@@ -100,7 +100,7 @@
       ctx.beginPath();ctx.arc(s.x*w,s.y*h,s.r,0,TAU);ctx.fill();
     }
     for(let k=0;k<2;k++){
-      ctx.save();ctx.translate(k?w*.96:w*.04,h*.70);
+      ctx.save();ctx.translate(k?w*.96:w*.04,k?h*.27:h*.70);
       ctx.rotate(-.65);
       const planets=k?pandora:solar;
       const starColor=k?'#e6caa0':'#f1d596';
@@ -152,7 +152,7 @@
         'VECTOR '+(224.16+Math.sin(phase*.7)*.12).toFixed(3),
         'SCAN '+String(tick).padStart(5,'0')+' / ACTIVE'
       ]);
-      readout(right,top+62,[
+      readout(right,Math.min(h-190,Math.max(top+62,h*.72)),[
         'ALPHA CENTAURI / PND-001',
         'DESTINATION: PANDORA',
         'SIGNAL: NOMINAL',
