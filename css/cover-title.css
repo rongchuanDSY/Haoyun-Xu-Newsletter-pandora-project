@@ -1,0 +1,49 @@
+.cover-masthead { display: grid; grid-template-columns: minmax(0,1fr) 210px; gap: 40px; align-items: end; margin: 24px 0 28px; }
+.cover h1.cover-title {
+  font: 900 clamp(48px, 8vw, 104px)/.91 Arial, Helvetica, sans-serif;
+  letter-spacing: -3px;
+  margin: 0;
+}
+.cover-title span { display: block; }
+.cover h1 .title-prefix {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+.cover h1 .title-name { color: var(--ink); }
+.cover h1 .title-project { color: var(--red); margin-top: 3px; }
+.cover-issue { border-top: 4px solid var(--ink); padding-top: 9px; font-family: Arial, Helvetica, sans-serif; }
+.issue-topline { font-size: 9px; letter-spacing: 1.6px; }
+.issue-number { display: flex; align-items: center; justify-content: space-between; color: var(--red); font-size: 88px; line-height: 1.05; font-weight: 900; letter-spacing: -5px; }
+.issue-number span { color: var(--ink); font: 10px/1.6 Arial, sans-serif; letter-spacing: 1px; }
+.issue-date { border-top: 1px solid var(--ink); padding-top: 9px; font-size: 13px; font-weight: 700; letter-spacing: 1.2px; }
+.issue-type { margin-top: 7px; font-size: 9px; line-height: 1.5; letter-spacing: 1.4px; }
+.issue-mark { display: flex; gap: 5px; justify-content: flex-end; margin-top: 10px; }
+.issue-mark i { display: block; width: 22px; height: 5px; background: var(--red); transform: skewX(-28deg); }
+.cover-masthead + .cover-art { margin-top: 0; }
+.cover .cover-bottom { grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); align-items: center; border-bottom: 1px solid var(--ink); padding-bottom: 18px; }
+.cover .cover-bottom h2 { margin: 0; }
+.cover-intro { font: 13px/1.6 Georgia,serif; margin: 0; border-left: 2px solid var(--red); padding-left: 18px; }
+@media (max-width: 720px) {
+  .cover-masthead { grid-template-columns: minmax(0,1fr) 120px; gap: 16px; }
+  .issue-number { font-size: 58px; letter-spacing: -3px; }
+  .issue-number span { font-size: 8px; letter-spacing: 0; }
+  .issue-topline { font-size: 7px; letter-spacing: .5px; }
+  .issue-date { font-size: 10px; letter-spacing: .3px; }
+  .issue-type { font-size: 8px; letter-spacing: .5px; }
+  .cover h1.cover-title { font-size: clamp(35px, 10vw, 70px); letter-spacing: -1.5px; }
+  .cover h1 .title-prefix { font-size: 12px; letter-spacing: 3px; }
+}
+@media (max-width: 540px) {
+  .cover-masthead { grid-template-columns: 1fr; gap: 20px; }
+  .cover-issue { display: grid; grid-template-columns: 70px 1fr; gap: 4px 16px; align-items: center; }
+  .issue-topline { grid-column: 1 / -1; }
+  .issue-number { grid-row: 2 / 4; font-size: 52px; }
+  .issue-number span, .issue-mark { display: none; }
+  .issue-date { border: 0; padding: 0; }
+  .issue-type { margin: 0; }
+  .cover .cover-bottom { grid-template-columns: 1fr; gap: 16px; }
+}
+@media print { .cover h1.cover-title { font-size: 72px; } }
