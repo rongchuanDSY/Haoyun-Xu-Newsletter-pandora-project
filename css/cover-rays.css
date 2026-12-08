@@ -1,0 +1,3 @@
+/* Three balanced rays share the rocket tip and its 28-degree axis. */
+.cover-art:before{inset:auto;left:-250px;top:72px;width:1000px;height:1500px;transform:rotate(28deg);transform-origin:500px 0;background:url('../assets/cover-rays.svg') 0 0 / 100% 100% no-repeat;clip-path:none;opacity:1}
+@media(max-width:720px){.cover-art:before{left:-364px;top:63px}}

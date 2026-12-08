@@ -37,12 +37,12 @@
    c.font='28px Georgia';c.fillText('as a participant in the Pandora Pixel Initiative.',800,518);
    c.strokeStyle='#82918b';c.beginPath();c.moveTo(160,575);c.lineTo(1440,575);c.stroke();
    c.font='bold 36px monospace';c.fillText(r?id(r):id(selected),800,650);c.font='24px monospace';c.fillText(`IMAGE COORDINATES / X: ${r?r.x:selected.x} · Y: ${r?r.y:selected.y}`,800,700);
-   c.font='23px Arial';c.fillText('ISSUE DATE / 05 JANUARY 2051 · FICTIONAL TIMELINE',800,762);
+   c.font='23px Arial';c.fillText('ISSUE DATE / DECEMBER 2050 · FICTIONAL TIMELINE',800,762);
    c.fillStyle='#a72529';c.font='bold 30px Arial';c.fillText('ONE WORLD. ONE MILLION PIXELS.',800,857);
    c.fillStyle='#242522';c.font='20px Arial';c.fillText('A souvenir, not a land deed. Pixel selections are symbolic and non-exclusive.',800,930);c.fillText('Independent academic fiction. Not affiliated with SpaceX or Avatar.',800,965);
    if(!r){c.fillStyle='#a72529';c.font='bold 20px Arial';c.fillText('SAMPLE / NOT PERSONALISED',800,1010);}
  }
- $('pixel-form').addEventListener('submit',e=>{e.preventDefault();const input=$('explorer-name'),name=input.value.trim();if(!name){input.setCustomValidity('Please enter your name.');input.reportValidity();return;}if(!inputCoordinates())return;record={...selected,name};drawCertificate(record);$('download-certificate').disabled=false;$('certificate-caption').textContent=`${name} · ${id(record)} · X: ${record.x}, Y: ${record.y}`;cert.setAttribute('aria-label',`Certificate for ${name}, ${id(record)}, X ${record.x}, Y ${record.y}, 5 January 2051.`);$('pixel-status').textContent='Your certificate is ready. Download the PNG below.';});
+ $('pixel-form').addEventListener('submit',e=>{e.preventDefault();const input=$('explorer-name'),name=input.value.trim();if(!name){input.setCustomValidity('Please enter your name.');input.reportValidity();return;}if(!inputCoordinates())return;record={...selected,name};drawCertificate(record);$('download-certificate').disabled=false;$('certificate-caption').textContent=`${name} · ${id(record)} · X: ${record.x}, Y: ${record.y}`;cert.setAttribute('aria-label',`Certificate for ${name}, ${id(record)}, X ${record.x}, Y ${record.y}, December 2050.`);$('pixel-status').textContent='Your certificate is ready. Download the PNG below.';});
  $('download-certificate').addEventListener('click',()=>{if(!record)return;const filename='Pandora-'+id(record)+'.png';cert.toBlob(blob=>{if(!blob){$('pixel-status').textContent='Image export failed. Please try again.';return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);},'image/png');});
  select(818,72,false);
 })();

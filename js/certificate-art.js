@@ -40,5 +40,5 @@ window.drawVoyagerCertificateArt = function(c){
  c.save();c.strokeStyle='#a72529';c.fillStyle='#a72529';c.lineWidth=2;
  for(const [x,y,sx,sy] of [[76,76,1,1],[1524,76,-1,1],[76,1024,1,-1],[1524,1024,-1,-1]]){c.beginPath();c.moveTo(x,y+35*sy);c.lineTo(x,y);c.lineTo(x+35*sx,y);c.stroke();}
  c.font='14px monospace';c.textAlign='left';c.fillText('VOYAGER 1 / THE GOLDEN RECORD',92,1008);c.textAlign='right';c.fillText('PND / COMMEMORATIVE SERIES 001',1508,1008);
- c.translate(1335,825);c.rotate(-.12);c.globalAlpha=.65;c.beginPath();c.arc(0,0,64,0,Math.PI*2);c.arc(0,0,55,0,Math.PI*2);c.stroke();c.textAlign='center';c.font='bold 13px Arial';c.fillText('EXPLORER',0,-8);c.fillText('2051',0,13);c.font='9px Arial';c.fillText('SYMBOLIC CLAIM',0,32);c.restore();
+ c.translate(1335,825);c.rotate(-.12);c.globalAlpha=.65;c.beginPath();c.arc(0,0,64,0,Math.PI*2);c.arc(0,0,55,0,Math.PI*2);c.stroke();c.textAlign='center';c.font='bold 13px Arial';c.fillText('EXPLORER',0,-8);c.fillText('2050',0,13);c.font='9px Arial';c.fillText('SYMBOLIC CLAIM',0,32);c.restore();
 };
