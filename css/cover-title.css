@@ -13,7 +13,7 @@
   margin-bottom: 10px;
 }
 .cover h1 .title-name { color: var(--ink); }
-.cover h1 .title-project { color: var(--red); margin-top: 3px; }
+.cover h1 .title-project { color: var(--red); margin-top: 3px; padding-left: 1em; }
 .cover-issue { border-top: 4px solid var(--ink); padding-top: 9px; font-family: Arial, Helvetica, sans-serif; }
 .issue-topline { font-size: 9px; letter-spacing: 1.6px; }
 .issue-number { display: flex; align-items: center; justify-content: space-between; color: var(--red); font-size: 88px; line-height: 1.05; font-weight: 900; letter-spacing: -5px; }
