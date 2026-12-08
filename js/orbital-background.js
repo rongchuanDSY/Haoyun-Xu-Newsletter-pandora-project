@@ -20,18 +20,22 @@
     r:i%11===0?1.5:.65, p:i*2.3
   }));
   const TAU=Math.PI*2;
-  let comets=[], nextComet=2;
+  let comets=[], nextComet=.7;
   function updateComets(dt){
     if(reduced.matches){comets=[];return;}
     nextComet-=dt;
     if(nextComet<=0){
       const left=Math.random()<.5;
-      const angle=(left?1:Math.PI-1)+(Math.random()-.5)*.35;
-      const speed=90+Math.random()*50;
-      comets.push({x:left?-30:w+30,y:h*(.08+Math.random()*.4),
-        dx:Math.cos(angle),dy:Math.sin(angle),speed,age:0,
-        life:5+Math.random()*2,tail:mobile?45:70+Math.random()*45});
-      nextComet=(mobile?12:6)+Math.random()*8;
+      const gutter=Math.max(24,(w-1060)/2);
+      const life=2.8+Math.random()*1.2;
+      const travelX=gutter*.45;
+      const travelY=Math.min(h*.55,420);
+      const distance=Math.hypot(travelX,travelY);
+      // Keep the entire straight flight inside a visible side gutter.
+      comets.push({x:left?gutter*.2:w-gutter*.2,y:h*(.12+Math.random()*.15),
+        dx:(left?1:-1)*travelX/distance,dy:travelY/distance,
+        speed:distance/life,age:0,life,tail:mobile?45:110+Math.random()*40});
+      nextComet=(mobile?9:3)+Math.random()*(mobile?5:2);
     }
     for(const c of comets){c.age+=dt;c.x+=c.dx*c.speed*dt;c.y+=c.dy*c.speed*dt;}
     comets=comets.filter(c=>c.age<c.life&&c.y<h+c.tail);
@@ -40,15 +44,15 @@
     if(reduced.matches)return;
     ctx.save();
     for(const c of comets){
-      ctx.globalAlpha=.65*Math.min(1,c.age/.6,(c.life-c.age)/1.2);
+      ctx.globalAlpha=.9*Math.min(1,c.age/.3,(c.life-c.age)/.6);
       const x=c.x-c.dx*c.tail,y=c.y-c.dy*c.tail;
       const trail=ctx.createLinearGradient(x,y,c.x,c.y);
       trail.addColorStop(0,'rgba(167,211,197,0)');
       trail.addColorStop(1,'rgba(167,211,197,.8)');
-      ctx.strokeStyle=trail;ctx.lineWidth=1;
+      ctx.strokeStyle=trail;ctx.lineWidth=1.6;
       ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(c.x,c.y);ctx.stroke();
       ctx.fillStyle='#A7D3C5';ctx.shadowColor='#A7D3C5';ctx.shadowBlur=5;
-      ctx.beginPath();ctx.arc(c.x,c.y,1.3,0,TAU);ctx.fill();ctx.shadowBlur=0;
+      ctx.beginPath();ctx.arc(c.x,c.y,2,0,TAU);ctx.fill();ctx.shadowBlur=0;
     }
     ctx.restore();
   }
@@ -78,7 +82,7 @@
         const r=(36+i*24)*orbitScale;
         ctx.strokeStyle='rgba(137,163,151,0.24)';ctx.lineWidth=.65;
         ctx.beginPath();ctx.ellipse(0,0,r,r*.62,0,0,TAU);ctx.stroke();
-        const a=t*(i%2?-.35:.55)+i*1.8;
+        const a=t*(i%2?-.77:1.21)+i*1.8;
         const red=i%3===0;
         ctx.fillStyle=red?'#B94B48':'#A7D3C5';
         ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=6;
