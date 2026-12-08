@@ -20,6 +20,30 @@
     r:i%11===0?1.5:.65, p:i*2.3
   }));
   const TAU=Math.PI*2;
+  // Diameters are compressed for legibility, not a physical scale model.
+  const solar=[
+    ['MERCURY','#a6a29a',2.2],['VENUS','#d5bf89',3.5],
+    ['EARTH','#78a8b6',3.7],['MARS','#b96b51',2.7],
+    ['JUPITER','#c6ab87',8],['SATURN','#d1c29a',6.8],
+    ['URANUS','#a5c9c8',5.1],['NEPTUNE','#719ba9',4.9]
+  ];
+  const pandora=[
+    ['PND-I','#bb8061',2.8],['PND-II','#b9b1a1',4],
+    ['PANDORA','#86c5b4',5],['PND-IV','#9ba9b9',7.3],
+    ['PND-V','#bd9b83',5.7],['PND-VI','#86a5b3',4.2],
+    ['PND-VII','#a39bb0',3.4],['PND-VIII','#819a95',2.6]
+  ];
+  function body(x,y,r,color,ring=false){
+    ctx.save();ctx.translate(x,y);
+    if(ring){
+      ctx.strokeStyle=color;ctx.globalAlpha=.65;ctx.lineWidth=1.4;
+      ctx.beginPath();ctx.ellipse(0,0,r*1.85,r*.52,-.3,0,TAU);ctx.stroke();
+      ctx.globalAlpha=1;
+    }
+    const shade=ctx.createRadialGradient(-r*.35,-r*.35,0,0,0,r);
+    shade.addColorStop(0,color);shade.addColorStop(.65,color);shade.addColorStop(1,'#303a38');
+    ctx.fillStyle=shade;ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.fill();ctx.restore();
+  }
   let comets=[], nextComet=.7;
   function updateComets(dt){
     if(reduced.matches){comets=[];return;}
@@ -78,16 +102,26 @@
     for(let k=0;k<2;k++){
       ctx.save();ctx.translate(k?w*.96:w*.04,k?h*.27:h*.70);
       ctx.rotate(-.65+k*.2);
-      for(let i=0;i<9;i++){
-        const r=(36+i*24)*orbitScale;
+      const planets=k?pandora:solar;
+      const starColor=k?'#e6caa0':'#f1d596';
+      const halo=ctx.createRadialGradient(0,0,5,0,0,40);
+      halo.addColorStop(0,k?'rgba(230,202,160,.32)':'rgba(241,213,150,.36)');
+      halo.addColorStop(1,'rgba(230,202,160,0)');
+      ctx.fillStyle=halo;ctx.beginPath();ctx.arc(0,0,40,0,TAU);ctx.fill();
+      ctx.shadowColor=starColor;ctx.shadowBlur=13;
+      body(0,0,k?10:12,starColor);ctx.shadowBlur=0;
+      for(let i=0;i<planets.length;i++){
+        const r=(36+i*27)*orbitScale;
         ctx.strokeStyle='rgba(137,163,151,0.24)';ctx.lineWidth=.65;
         ctx.beginPath();ctx.ellipse(0,0,r,r*.62,0,0,TAU);ctx.stroke();
-        const a=t*(i%2?-.77:1.21)+i*1.8;
-        const red=i%3===0;
-        ctx.fillStyle=red?'#B94B48':'#A7D3C5';
-        ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=6;
-        ctx.beginPath();ctx.arc(Math.cos(a)*r,Math.sin(a)*r*.62,red?2.6:1.5,0,TAU);ctx.fill();
-        ctx.shadowBlur=0;
+        const a=t*(k?-1:1)*(1.65-i*.13)+i*1.8;
+        const x=Math.cos(a)*r,y=Math.sin(a)*r*.62;
+        body(x,y,planets[i][2]*(mobile?.7:1),planets[i][1],k?i===3:i===5);
+        if(!mobile){
+          ctx.save();ctx.translate(x,y);ctx.rotate(.65-k*.2);
+          ctx.font='8px monospace';ctx.fillStyle='#82918B';
+          ctx.fillText(planets[i][0],planets[i][2]+5,-5);ctx.restore();
+        }
       }
       ctx.restore();
     }
@@ -99,8 +133,8 @@
     // Place the top readings below the existing fixed/sticky navigation.
     const nav=document.querySelector('nav');
     const top=Math.max(20,(nav?nav.getBoundingClientRect().bottom:0)+18);
-    ctx.fillText('SOL / ORBITAL REF.',10,top);
-    ctx.fillText('PND-001 / TRACKING',Math.max(0,w-130),top);
+    ctx.fillText('SOL / SOLAR SYSTEM',10,top);
+    ctx.fillText('PANDORA / FICTIONAL SYSTEM',Math.max(0,w-170),top);
     ctx.fillText('SIGNAL: NOMINAL',10,h-18);
     ctx.fillText('SCAN '+String(Math.floor(t*40)%10000).padStart(4,'0'),10,top+18);
     // Slow, stepped telemetry keeps the terminal readable between updates.
@@ -117,7 +151,7 @@
         'VECTOR '+(224.16+Math.sin(phase*.7)*.12).toFixed(3),
         'SCAN '+String(tick).padStart(5,'0')+' / ACTIVE'
       ]);
-      readout(right,Math.max(top+62,h*.60),[
+      readout(right,Math.min(h-190,Math.max(top+62,h*.72)),[
         'ALPHA CENTAURI / PND-001',
         'DESTINATION: PANDORA',
         'SIGNAL: NOMINAL',
@@ -126,6 +160,7 @@
         'OXYGEN: REQUIRED',
         'CORPORATE OPTIMISM: 100%'
       ]);
+      ctx.fillText('SCHEMATIC / NOT TO SCALE',14,h-36);
     }
   }
   function running(){return !paused&&!document.hidden&&!printing;}
