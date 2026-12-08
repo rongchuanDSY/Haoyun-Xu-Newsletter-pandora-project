@@ -1,0 +1,14 @@
+.site-footer.publication-footer{background:#eee7d7;color:#242522;max-width:1060px;margin:28px auto;padding:24px 24px 18px;font:13px/1.5 Arial,Helvetica,sans-serif}
+.publication-heading{border-top:1px solid #242522;border-bottom:1px solid #242522;padding:20px 0 16px}
+.publication-heading h2{font:600 28px/1.2 Arial,Helvetica,sans-serif;letter-spacing:0;margin:0 0 10px}
+.publication-heading p{font-weight:700;color:#a72529;margin:0;font-size:13px}
+.publication-details{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;border-bottom:1px solid #242522;padding:18px 0}
+.publication-details span{display:block;font-size:12px;color:#74736b}
+.publication-details p{margin:0;font-size:13px}
+.publication-details small{display:block;color:#74736b;font-size:13px;margin-top:3px}
+.publication-notice{padding-top:16px}
+.publication-notice p{max-width:none;margin:0 0 8px;font-size:12px;line-height:1.45}
+.publication-notice .publication-signoff{color:#a72529;margin-bottom:0}
+@media(max-width:720px){.site-footer.publication-footer{margin:12px;padding:24px 18px 18px}.publication-heading h2{font-size:25px}.publication-details{gap:16px 20px}}
+@media(max-width:380px){.publication-details{grid-template-columns:1fr}}
+@media print{.site-footer.publication-footer{margin:0;break-inside:avoid}}
