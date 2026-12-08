@@ -100,7 +100,7 @@
       ctx.beginPath();ctx.arc(s.x*w,s.y*h,s.r,0,TAU);ctx.fill();
     }
     for(let k=0;k<2;k++){
-      ctx.save();ctx.translate(k?w*.96:w*.04,k?h*.27:h*.70);
+      ctx.save();ctx.translate(k?w*.96:w*.04,k?h*.30:h*.70);
       ctx.rotate(-.65);
       const planets=k?pandora:solar;
       const starColor=k?'#e6caa0':'#f1d596';
