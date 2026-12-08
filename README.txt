@@ -2,7 +2,7 @@ THE PANDORA PROJECT
 
 Open index.html in a modern browser, or run: node server.cjs
 Local preview: http://127.0.0.1:4173
-Published website: https://rongchuandsy.github.io/The-Pandora-Project/
+Published website: https://rongchuandsy.github.io/Haoyun-Xu-Newsletter-pandora-project/
 
 index.html: English newsletter, five sections.
 css/: Newsletter layout, orbital background and interactive panel styling.
