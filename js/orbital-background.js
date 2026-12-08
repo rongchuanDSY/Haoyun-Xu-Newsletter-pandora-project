@@ -141,8 +141,9 @@
     // Slow, stepped telemetry keeps the terminal readable between updates.
     if(!mobile && w>1250){
       const tick=Math.floor(t/.6), phase=tick*.12;
-      const right=rightColumn;
       ctx.font='10px monospace';
+      const control=button.getBoundingClientRect();
+      const right=control.right-ctx.measureText('CORPORATE OPTIMISM: 100%').width;
       const readout=(x,y,lines)=>lines.forEach((line,i)=>ctx.fillText(line,x,y+i*17));
       readout(14,top+62,[
         'SOL / ORBITAL REFERENCE',
@@ -152,7 +153,7 @@
         'VECTOR '+(224.16+Math.sin(phase*.7)*.12).toFixed(3),
         'SCAN '+String(tick).padStart(5,'0')+' / ACTIVE'
       ]);
-      readout(right,Math.min(h-190,Math.max(top+62,h*.72)),[
+      readout(right,control.top-20-6*17,[
         'ALPHA CENTAURI / PND-001',
         'DESTINATION: PANDORA',
         'SIGNAL: NOMINAL',
