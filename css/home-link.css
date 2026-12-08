@@ -1,0 +1,6 @@
+nav .home-link { color: #a7d3c5; border-bottom: 1px solid currentColor; }
+nav .home-link:focus-visible { outline: 2px solid #eee7d7; outline-offset: 4px; }
+@media (max-width: 720px) {
+  nav { flex-wrap: wrap; gap: 8px; }
+  nav div { flex-wrap: wrap; gap: 8px 12px; }
+}
