@@ -12,7 +12,7 @@
   button.setAttribute('aria-controls', canvas.id);
   document.body.append(button);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reduced.matches;
+  let paused = false;
   let printing = false;
   let frame = 0, previous = 0, elapsed = 0;
   let width = 0, height = 0, stars = [], orbits = [];
