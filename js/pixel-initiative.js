@@ -38,7 +38,7 @@
    c.strokeStyle='#82918b';c.beginPath();c.moveTo(160,575);c.lineTo(1440,575);c.stroke();
    c.font='bold 36px monospace';c.fillText(r?id(r):id(selected),800,650);c.font='24px monospace';c.fillText(`IMAGE COORDINATES / X: ${r?r.x:selected.x} · Y: ${r?r.y:selected.y}`,800,700);
    c.font='23px Arial';c.fillText('ISSUE DATE / 05 JANUARY 2051 · FICTIONAL TIMELINE',800,762);
-   c.fillStyle='#a72529';c.font='bold 30px Arial';c.fillText('ONE HUMANITY. ONE MILLION PIXELS.',800,857);
+   c.fillStyle='#a72529';c.font='bold 30px Arial';c.fillText('ONE WORLD. ONE MILLION PIXELS.',800,857);
    c.fillStyle='#242522';c.font='20px Arial';c.fillText('Commemorative only. No property rights, registration or globally unique reservation.',800,930);c.fillText('Independent academic fiction. Not affiliated with SpaceX or Avatar.',800,965);
    if(!r){c.fillStyle='#a72529';c.font='bold 20px Arial';c.fillText('SAMPLE / NOT PERSONALISED',800,1010);}
  }
